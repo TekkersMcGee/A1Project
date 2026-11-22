@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class PlayerController : MonoBehaviour
 {
@@ -7,21 +8,22 @@ public class PlayerController : MonoBehaviour
     public float moveSpeed = 5f;
     public float rotationSpeed = 5f;
 
+    InputAction moveAction;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         rb = GetComponent<Rigidbody>();
+        moveAction = InputSystem.actions.FindAction("Move");
     }
 
     // Update is called once per frame
     void FixedUpdate()
     {
-        float moveHorizontal = Input.GetAxisRaw("Horizontal");
-        float moveVertical = Input.GetAxisRaw("Vertical");
+        Vector2 moveValue = moveAction.ReadValue<Vector2>();
+        Vector3 movement = new Vector3(moveValue.x, 0, moveValue.y);
 
-        Vector3 movement = new Vector3(moveHorizontal, 0f, moveVertical);
-
-        if(movement.magnitude > 0.1f)
+        if(moveValue.magnitude > .1f)
         {
             rb.MovePosition(transform.position + movement * moveSpeed * Time.deltaTime);
             Quaternion targetRotation = Quaternion.LookRotation(movement);
