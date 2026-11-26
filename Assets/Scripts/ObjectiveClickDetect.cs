@@ -4,6 +4,8 @@ using UnityEngine.InputSystem;
 public class ObjectiveClickDetect : MonoBehaviour
 {
     public Camera cam;
+    public Transform player;
+
     int score = 0;
 
     // Update is called once per frame
