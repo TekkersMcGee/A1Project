@@ -8,7 +8,6 @@ public class RandomObjectives : MonoBehaviour
     float currentObjectiveCount;
     float possibleObjectiveCap;
     
-    
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -18,8 +17,6 @@ public class RandomObjectives : MonoBehaviour
         //Functions
         iterate();
     }
-
-
 
     // Iterates over each Building Object and assigns "ObjectivePOI" Tag randomly.
     void iterate()

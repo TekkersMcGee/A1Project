@@ -5,20 +5,21 @@ public class PlayerController : MonoBehaviour
 {
     private Rigidbody rb;
 
-    public float moveSpeed = 5f;
-    public float rotationSpeed = 5f;
+    public float moveSpeed = 15f;
+    public float rotationSpeed = 15f;
 
     InputAction moveAction;
 
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    private void Start()
     {
         rb = GetComponent<Rigidbody>();
         moveAction = InputSystem.actions.FindAction("Move");
     }
 
     // Update is called once per frame
-    void FixedUpdate()
+    private void FixedUpdate()
     {
         Vector2 moveValue = moveAction.ReadValue<Vector2>();
         Vector3 movement = new Vector3(moveValue.x, 0, moveValue.y);
@@ -29,6 +30,5 @@ public class PlayerController : MonoBehaviour
             Quaternion targetRotation = Quaternion.LookRotation(movement);
             rb.MoveRotation(Quaternion.Lerp(transform.rotation, targetRotation, rotationSpeed * Time.deltaTime));
         }
-
     }
 }
