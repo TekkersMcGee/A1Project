@@ -5,6 +5,7 @@ public class ObjectiveClickDetect : MonoBehaviour
 {
     public Camera cam;
     public Transform player;
+    public Material forgetPOIMaterial;
 
     int score = 0;
 
@@ -20,6 +21,8 @@ public class ObjectiveClickDetect : MonoBehaviour
                 if (hit.collider.gameObject.CompareTag("ObjectivePOI"))
                 {
                     score += 1;
+                    hit.collider.tag = "Untagged";
+                    hit.collider.GetComponent<Renderer>().material = forgetPOIMaterial;
                     Debug.Log("Score: "+score);
                 }
             }
