@@ -3,11 +3,10 @@ using UnityEditor;
 
 public class ObstacleLoader : MonoBehaviour
 {
+    public GameObject container;
     public GameObject parentObject;
 
-    public GameObject obstacle1;
-    public GameObject obstacle2;
-    public GameObject obstacle3;
+    public GameObject[] obstacles;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -23,15 +22,15 @@ public class ObstacleLoader : MonoBehaviour
             {
                 if ((Random.Range(0,3)) == 0)
                 {
-                    ApplyPrefabs(child, obstacle1);
+                    ApplyPrefabs(child, obstacles[0]);
                 }
                 else if ((Random.Range(0, 3)) == 1)
                 {
-                    ApplyPrefabs(child, obstacle2);
+                    ApplyPrefabs(child, obstacles[1]);
                 }
                 else
                 {
-                    ApplyPrefabs(child, obstacle3);
+                    ApplyPrefabs(child, obstacles[2]);
                 }
             }
         }
@@ -40,6 +39,7 @@ public class ObstacleLoader : MonoBehaviour
     void ApplyPrefabs(Transform child, GameObject prefabRef)
     {
         GameObject loadedObject = Instantiate(prefabRef);
+        loadedObject.transform.parent = container.transform;
         loadedObject.transform.position = child.transform.position;
 
         Debug.Log("Obstacle '" + prefabRef.name + "' Has Been Added at " + child.name);
