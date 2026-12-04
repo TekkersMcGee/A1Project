@@ -9,17 +9,17 @@ public class RandomObjectives : MonoBehaviour
     float possibleObjectiveCap;
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    void Awake()
     {
         possibleObjectiveCap = Mathf.Floor(parentObject.transform.childCount / 3);
         Debug.Log("Possible Objective Cap: "+possibleObjectiveCap);
 
         //Functions
-        iterate();
+        Iterate();
     }
 
     // Iterates over each Building Object and assigns "ObjectivePOI" Tag randomly.
-    void iterate()
+    void Iterate()
     {
         foreach (Transform child in parentObject.transform)
         {
