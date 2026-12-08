@@ -6,7 +6,6 @@ public class ObjectiveClickDetect : MonoBehaviour
 {
     public Camera cam;
     public Transform player;
-    public Material forgetPOIMaterial;
     public TextMeshProUGUI score_tracker;
 
     int score = 0;
@@ -43,7 +42,7 @@ public class ObjectiveClickDetect : MonoBehaviour
                     score++;
                     score_tracker.text = score.ToString();
                     hit.collider.tag = "Untagged";
-                    hit.collider.GetComponent<Renderer>().material = forgetPOIMaterial;
+                    hit.collider.GetComponent<Renderer>().material.DisableKeyword("_EMISSION");
                     Debug.Log("Score: "+score);
                 }
 

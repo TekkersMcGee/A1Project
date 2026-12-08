@@ -4,10 +4,9 @@ using TMPro;
 public class RandomObjectives : MonoBehaviour
 {
     public GameObject parentObject;
-    public Material objectiveMaterial;
     public TextMeshProUGUI totalOBIndicator;
-    
-    float currentObjectiveCount;
+
+    private float currentObjectiveCount;
     public static float possibleObjectiveCap;
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -33,9 +32,11 @@ public class RandomObjectives : MonoBehaviour
             {
                 if ((Random.Range(0,2)) == 1)
                 {
-                    
                     child.gameObject.tag = "ObjectivePOI";
-                    child.GetComponent<Renderer>().material = objectiveMaterial;
+                    Material childMat = child.GetComponent<Renderer>().material;
+
+                    childMat.EnableKeyword("_EMISSION");
+                    childMat.SetColor("_EmissionColor", Color.softBlue);
 
                     currentObjectiveCount += 1;
                     
