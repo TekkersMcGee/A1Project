@@ -1,15 +1,22 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using TMPro;
 
 public class ObjectiveClickDetect : MonoBehaviour
 {
     public Camera cam;
     public Transform player;
     public Material forgetPOIMaterial;
+    public TextMeshProUGUI score_tracker;
 
     int score = 0;
 
     // Update is called once per frame
+    void Start()
+    {
+        score_tracker.text = score.ToString();
+    }
+
     void Update()
     {
         clickDetection();
@@ -18,7 +25,7 @@ public class ObjectiveClickDetect : MonoBehaviour
 
     void clickDetection()
     {
-        if (Mouse.current.leftButton.wasPressedThisFrame)
+        if (Mouse.current.leftButton.wasPressedThisFrame && PauseMenu.GameIsPaused == false)
         {
             Ray ray = cam.ScreenPointToRay(Mouse.current.position.ReadValue());
 
@@ -34,6 +41,7 @@ public class ObjectiveClickDetect : MonoBehaviour
                 if (distance < 3f)
                 {
                     score++;
+                    score_tracker.text = score.ToString();
                     hit.collider.tag = "Untagged";
                     hit.collider.GetComponent<Renderer>().material = forgetPOIMaterial;
                     Debug.Log("Score: "+score);

@@ -1,18 +1,21 @@
 using UnityEngine;
+using TMPro;
 
 public class RandomObjectives : MonoBehaviour
 {
     public GameObject parentObject;
     public Material objectiveMaterial;
+    public TextMeshProUGUI totalOBIndicator;
     
     float currentObjectiveCount;
-    float possibleObjectiveCap;
+    public static float possibleObjectiveCap;
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         possibleObjectiveCap = Mathf.Floor(parentObject.transform.childCount / 3);
-        Debug.Log("Possible Objective Cap: "+possibleObjectiveCap);
+        totalOBIndicator.text = (possibleObjectiveCap + " Total Deliveries!");
+
 
         //Functions
         iterate();
