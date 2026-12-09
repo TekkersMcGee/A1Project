@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 
 public class PauseMenu : MonoBehaviour
 {
@@ -50,6 +51,8 @@ public class PauseMenu : MonoBehaviour
 
     public void ReturnToMenu()
     {
+        Resume();
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex - 1);
         Debug.Log("Returning to menu!");
     }
 }
