@@ -11,6 +11,11 @@ public class Timer : MonoBehaviour
 
     public static bool endSeq = false;
 
+    private void Start()
+    {
+        endSeq = false;
+    }
+
     // Update is called once per frame
     void Update()
     {

@@ -9,6 +9,7 @@ public class PlayerController : MonoBehaviour
     public float rotationSpeed = 15f;
 
     InputAction moveAction;
+    InputAction sprintAction;
 
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -16,6 +17,7 @@ public class PlayerController : MonoBehaviour
     {
         rb = GetComponent<Rigidbody>();
         moveAction = InputSystem.actions.FindAction("Move");
+        sprintAction = InputSystem.actions.FindAction("Sprint");
     }
 
     // Update is called once per frame
