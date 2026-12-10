@@ -24,7 +24,7 @@ public class ObjectiveClickDetect : MonoBehaviour
 
     void clickDetection()
     {
-        if (Mouse.current.leftButton.wasPressedThisFrame && PauseMenu.GameIsPaused == false)
+        if (Mouse.current.leftButton.wasPressedThisFrame && PauseMenu.GameIsPaused == false && Timer.endSeq == false)
         {
             Ray ray = cam.ScreenPointToRay(Mouse.current.position.ReadValue());
 

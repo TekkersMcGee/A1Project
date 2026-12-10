@@ -51,7 +51,8 @@ public class PauseMenu : MonoBehaviour
 
     public void ReturnToMenu()
     {
-        Resume();
+        Time.timeScale = 1f;
+        GameIsPaused = false;
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex - 1);
         Debug.Log("Returning to menu!");
     }
