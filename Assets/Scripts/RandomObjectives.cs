@@ -3,6 +3,7 @@ using TMPro;
 
 public class RandomObjectives : MonoBehaviour
 {
+    // intialise variables
     public GameObject parentObject;
     public TextMeshProUGUI totalOBIndicator;
 
@@ -12,6 +13,7 @@ public class RandomObjectives : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        // determine total possible delivery locations and write to the scoreHUD counter
         possibleObjectiveCap = Mathf.Floor(parentObject.transform.childCount / 3);
         totalOBIndicator.text = (possibleObjectiveCap + " Total Deliveries!");
 
@@ -32,9 +34,11 @@ public class RandomObjectives : MonoBehaviour
             {
                 if ((Random.Range(0,2)) == 1)
                 {
+                    // Change tag to allow it to be clicked on by ObjectiveClickDetect script
                     child.gameObject.tag = "ObjectivePOI";
                     Material childMat = child.GetComponent<Renderer>().material;
 
+                    //Highlight colour application
                     childMat.EnableKeyword("_EMISSION");
                     childMat.SetColor("_EmissionColor", Color.softBlue);
 
@@ -46,6 +50,7 @@ public class RandomObjectives : MonoBehaviour
             }
             else
             {
+                // if cap is reached on next check, stop the loop
                 break;
             }
         }

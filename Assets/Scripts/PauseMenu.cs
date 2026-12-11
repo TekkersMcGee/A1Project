@@ -4,6 +4,8 @@ using UnityEngine.SceneManagement;
 
 public class PauseMenu : MonoBehaviour
 {
+    // Initialise variables
+    // Input to open the pause menu (Esc)
     InputAction pauseGame;
 
     public static bool GameIsPaused = false;
@@ -13,11 +15,13 @@ public class PauseMenu : MonoBehaviour
 
     void Start()
     {
+        // Find action binding from Input System
         pauseGame = InputSystem.actions.FindAction("Pause Game");
     }
     // Update is called once per frame
     void Update()
     {
+        // On (Esc) key pressed:
         if (pauseGame.WasPressedThisFrame())
         {
             if (GameIsPaused)
@@ -32,6 +36,7 @@ public class PauseMenu : MonoBehaviour
         
     }
 
+    // Closes pause menu
     public void Resume()
     {
         pauseMenuUI.SetActive(false);
@@ -41,6 +46,7 @@ public class PauseMenu : MonoBehaviour
 
     }
 
+    // Opens pause menu
     void Pause()
     {
         pauseMenuUI.SetActive(true);
@@ -49,6 +55,7 @@ public class PauseMenu : MonoBehaviour
         GameIsPaused = true;
     }
 
+    // Linkage to main menu scene, switches scene to the main menu
     public void ReturnToMenu()
     {
         Time.timeScale = 1f;
