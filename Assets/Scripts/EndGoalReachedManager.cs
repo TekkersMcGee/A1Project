@@ -50,8 +50,6 @@ public class EndGoalReachedManager : MonoBehaviour
             HUD.SetActive(false);
             endUI.SetActive(true);
 
-
-            Debug.Log("YIPPEE!!! You Finished!");
             StatisticsDisplay();
         }
     }
@@ -89,12 +87,12 @@ public class EndGoalReachedManager : MonoBehaviour
 
 
 
-        if (timerValue <= 60)
+        if (timerValue <= 180)
         {
             timeDisplay.color = Color.green;
             timeDisplay.text = timerValue.ToString();
         }
-        else if (timerValue > 60 && timerValue <= 120)
+        else if (timerValue > 180 && timerValue <= 210)
         {
             timeDisplay.color = Color.yellow;
             timeDisplay.text = timerValue.ToString();

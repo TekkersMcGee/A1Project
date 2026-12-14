@@ -25,17 +25,13 @@ public class ObstacleLoader : MonoBehaviour
             if ((Random.Range(0,2)) == 1)
             {
                 // random number to determine what object in the obstacle list will be spawned here IF applicable
-                if ((Random.Range(0,3)) == 0)
+                if ((Random.Range(0,2)) == 0)
                 {
                     ApplyPrefabs(child, obstacles[0]);
                 }
-                else if ((Random.Range(0, 3)) == 1)
-                {
-                    ApplyPrefabs(child, obstacles[1]);
-                }
                 else
                 {
-                    ApplyPrefabs(child, obstacles[2]);
+                    ApplyPrefabs(child, obstacles[1]);
                 }
             }
         }
@@ -49,6 +45,6 @@ public class ObstacleLoader : MonoBehaviour
         loadedObject.transform.position = child.transform.position;
 
         // Debug console message
-        Debug.Log("Obstacle '" + prefabRef.name + "' Has Been Added at " + child.name);
+        // Debug.Log("Obstacle '" + prefabRef.name + "' Has Been Added at " + child.name);
     }
 }

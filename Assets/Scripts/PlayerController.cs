@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.UI;
 
 public class PlayerController : MonoBehaviour
 {
@@ -10,7 +11,8 @@ public class PlayerController : MonoBehaviour
     public float sprintSpeed;
     private float currSpeed;
 
-    private int stamina = 10;
+    private int stamina = 100;
+    public Slider stamBar;
 
     public float rotationSpeed = 5f;
 
@@ -32,7 +34,7 @@ public class PlayerController : MonoBehaviour
         moveAction = InputSystem.actions.FindAction("Move");
         sprintAction = InputSystem.actions.FindAction("Sprint");
 
-        InvokeRepeating("StaminaCalc", 0f, .5f);
+        InvokeRepeating("StaminaCalc", 0f, .0375f);
     }
 
     // Update is called once per frame
@@ -82,13 +84,13 @@ public class PlayerController : MonoBehaviour
         if (isSprinting && moving > 0.01f)
         {
             stamina -= 1;
-            Debug.Log(stamina);
+            stamBar.value = stamina;
         }
 
-        if ((isSprinting == false && stamina < 10) || (moving < 0.01f && stamina < 10))
+        if ((isSprinting == false && stamina < 100) || (moving < 0.01f && stamina < 100))
         {
             stamina += 1;
-            Debug.Log(stamina);
+            stamBar.value = stamina;
         }
     }
 }

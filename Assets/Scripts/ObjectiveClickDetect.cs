@@ -56,14 +56,9 @@ public class ObjectiveClickDetect : MonoBehaviour
 
                     hit.collider.tag = "Untagged";
                     hit.collider.GetComponent<Renderer>().material.DisableKeyword("_EMISSION");
-                    Debug.Log("Score: "+score);
                 }
 
 
-            }
-            else
-            {
-                Debug.Log("Uninteractable/Nothing Hit.");
             }
         }
     }

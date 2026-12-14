@@ -1870,8 +1870,7 @@ MonoBehaviour:
 
 
     Do
-    all this and make it to the Northern Post Office before your shift ends, and
-    REMEMBER:'
+    all this and make it to the Northern Post Office as quick as possible, but REMEMBER:'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: e9430454f772aee489927491aa7bd34d, type: 2}
   m_sharedMaterial: {fileID: 3657893585393840463, guid: e9430454f772aee489927491aa7bd34d, type: 2}
@@ -6431,7 +6430,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: MEET THE DELIVERY QUOTA!
+  m_text: AIM FOR THE DELIVERY QUOTA!
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: e9430454f772aee489927491aa7bd34d, type: 2}
   m_sharedMaterial: {fileID: 3657893585393840463, guid: e9430454f772aee489927491aa7bd34d, type: 2}
