@@ -6431,7 +6431,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: MEET THE DELIVERY QUOTA, OR ELSE.
+  m_text: MEET THE DELIVERY QUOTA!
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: e9430454f772aee489927491aa7bd34d, type: 2}
   m_sharedMaterial: {fileID: 3657893585393840463, guid: e9430454f772aee489927491aa7bd34d, type: 2}

@@ -5,6 +5,8 @@ TagManager:
   serializedVersion: 3
   tags:
   - ObjectivePOI
+  - EndGoal
+  - Vehicle
   layers:
   - Default
   - TransparentFX

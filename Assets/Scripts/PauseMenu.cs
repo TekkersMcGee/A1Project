@@ -22,7 +22,7 @@ public class PauseMenu : MonoBehaviour
     void Update()
     {
         // On (Esc) key pressed:
-        if (pauseGame.WasPressedThisFrame())
+        if (pauseGame.WasPressedThisFrame() && EndGoalReachedManager.gameEnded == false)
         {
             if (GameIsPaused)
             {

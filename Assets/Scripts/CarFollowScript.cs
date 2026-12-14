@@ -7,7 +7,7 @@ public class CarFollowScript : MonoBehaviour
     public Transform[] waypoints;
 
     // movement & rotationals speed values
-    public float moveSpeed = 5f;
+    public float moveSpeed = 20f;
     private float rotationSpeed = 15f;
 
     // holder array for the current waypoint index for each vehicle
